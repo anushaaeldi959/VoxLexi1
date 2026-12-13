@@ -1,193 +1,151 @@
-# VoxLexi - AI-Based Dyslexia Detection System
+# VoxLexi – AI-Based Dyslexia Screening System
 
-## Overview
+VoxLexi is an AI-powered voice-based dyslexia screening platform designed to support the early identification of potential reading difficulties in children. It analyzes speech and reading patterns, including pronunciation, fluency, and phonological characteristics, using audio processing and machine learning techniques.
 
-VoxLexi is an AI-powered dyslexia detection platform designed to assist in the early identification of dyslexia through speech analysis. The system analyzes a child's reading patterns, pronunciation, fluency, and speech characteristics using machine learning techniques to determine the likelihood of dyslexia.
-
-The goal of this project is to provide a non-invasive, accessible, and efficient screening tool that can support educators, parents, and healthcare professionals in identifying potential reading difficulties at an early stage.
-
----
+The platform aims to provide an accessible screening solution that can assist parents and educators in understanding potential dyslexia indicators and monitoring reading progress.
 
 ## Features
 
-- Speech recording and audio upload
+- Voice recording and audio-based reading assessment
+- Age-appropriate reading activities using words, sentences, and passages
 - Audio preprocessing and noise reduction
-- Feature extraction from speech signals
-- Machine learning-based dyslexia prediction
-- User-friendly interface
-- Reading assessment using age-appropriate words and sentences
-- Prediction results with confidence score
-- Secure storage and management of audio data
-
----
+- Speech feature extraction using Librosa
+- Machine learning-based dyslexia risk prediction using SVM
+- Reading and speech pattern analysis
+- Screening results and risk-level assessment
+- User-friendly interface for managing screening activities
+- Backend integration for processing and storing application data
 
 ## System Architecture
 
-The system consists of the following modules:
+The system follows a modular architecture that connects the frontend, application server, audio-processing module, and machine learning model.
 
-1. User Interface Module
-2. Audio Acquisition Module
-3. Audio Preprocessing Module
-4. Feature Extraction Module
-5. Machine Learning Classification Module
-6. Result Generation Module
-7. Database Management Module
+```mermaid
+flowchart TD
+    A[User: Student / Parent / Teacher] --> B[React Frontend]
+    B --> C[Application Server]
+    C --> D[Audio Input]
+    D --> E[Audio Preprocessing]
+    E --> F[Feature Extraction - Librosa]
+    F --> G[SVM Classification Model]
+    G --> H[Screening Result]
+    H --> C
+    C --> I[Database / Storage]
+    I --> B
+```
 
 ### Workflow
 
-1. User reads the provided words, sentences, or paragraphs.
-2. Speech is recorded through the application.
-3. Audio preprocessing removes noise and unwanted disturbances.
-4. Relevant speech features are extracted.
-5. The trained machine learning model analyzes the extracted features.
-6. The system predicts whether dyslexia indicators are present.
-7. Results are displayed through the user interface.
+1. The user selects a reading activity.
+2. The child reads the displayed words, sentences, or passages.
+3. The application records the child's voice.
+4. Audio preprocessing prepares the recording for analysis.
+5. Librosa extracts relevant speech features.
+6. The extracted features are passed to the trained SVM model.
+7. The model generates a screening prediction.
+8. The application displays the screening results.
 
----
+## Tech Stack
 
-## Technology Stack
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, TypeScript, Vite, Tailwind CSS |
+| Backend / Application Server | Node.js, Express.js |
+| Machine Learning | Python, Scikit-learn, Support Vector Machine (SVM) |
+| Audio Processing | Librosa, NumPy |
+| Data Handling | Pandas |
+| UI Components | Radix UI, Lucide React, Recharts |
+| Development Tools | Git, GitHub, VS Code |
 
-### Frontend
-- React.js
-- HTML5
-- CSS3
-- JavaScript
+## Machine Learning Model
 
-### Backend
-- Python
-- Flask / FastAPI
+VoxLexi uses a Support Vector Machine (SVM) classifier to identify patterns associated with potential dyslexia indicators.
 
-### Machine Learning & Audio Processing
-- Scikit-learn
-- Librosa
-- NumPy
-- Pandas
+The machine learning pipeline includes:
 
-### Database
-- MySQL / MongoDB
+- **Audio preprocessing:** Preparing audio recordings for analysis.
+- **Feature extraction:** Using Librosa to extract relevant speech characteristics.
+- **Feature scaling:** Applying a trained scaler to standardize extracted features.
+- **Classification:** Using an SVM model to generate predictions.
+- **Result generation:** Converting model predictions into screening results.
 
-### Development Tools
-- VS Code
-- Git
-- GitHub
-
----
+The model focuses on speech and phonological patterns relevant to reading assessment.
 
 ## Dataset
 
-The dataset consists of speech recordings collected from children of different age groups. Participants are asked to read predefined words, sentences, and paragraphs categorized into easy, moderate, and difficult levels.
+The project uses speech recordings from children performing structured reading activities.
 
-The dataset includes:
+The dataset is organized around:
 
-- Multiple age groups
-- Dyslexic and non-dyslexic speech samples
-- Reading tasks of varying difficulty levels
-- Audio recordings for speech analysis
+- Different child age groups.
+- Dyslexic and non-dyslexic speech samples.
+- Word-reading activities.
+- Sentence-reading activities.
+- Paragraph-reading activities.
+- Varying reading difficulty levels: Easy, Moderate, and Hard.
 
----
-
-## Installation
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/thanusri560-creator/dyslexia-screening-frontend/tree/main/dyslexiacur2
-cd voxlexi
-```
-
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Run Backend
-
-```bash
-python app.py
-```
-
-or
-
-```bash
-uvicorn main:app --reload
-```
-
-### Run Frontend
-
-```bash
-npm install
-npm start
-```
-
----
+The collected recordings are processed to extract speech features, which are used for training and evaluating the machine learning model.
 
 ## Project Structure
 
 ```text
-VoxLexi/
+VoxLexi1/
 │
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
+├── backend-ai/          # Machine learning and audio processing
 │
-├── backend/
-│   ├── models/
-│   ├── routes/
-│   ├── preprocessing/
-│   ├── feature_extraction/
-│   └── app.py
+├── client/              # Frontend application
 │
-├── dataset/
+├── server/              # Backend application server
 │
-├── trained_models/
+├── shared/              # Shared modules and utilities
 │
-├── documentation/
+├── patches/             # Dependency patches
 │
-├── requirements.txt
-│
+├── package.json         # Project dependencies and scripts
+├── package-lock.json
+├── pnpm-lock.yaml
+├── vite.config.ts
+├── tsconfig.json
 └── README.md
 ```
 
----
+## How to Run the Project
 
-## Conclusion
+### Prerequisites
 
-The proposed system provides an effective approach for the early detection of dyslexia using speech analysis and machine learning. By analyzing pronunciation, reading fluency, and speech patterns, the system assists in identifying potential learning difficulties in a non-invasive and accessible manner. The integration of audio processing techniques and intelligent classification models makes the platform a valuable tool for supporting educators, parents, and healthcare professionals in the early screening process.
+- Node.js and npm
+- Python 3.11
+- Git
 
----
+### 1. Clone the Repository
 
-## Future Enhancements
+```bash
+git clone https://github.com/anushaaeldi959/VoxLexi1.git
+cd VoxLexi1
+```
 
-- Real-time speech analysis and feedback
-- Multilingual support
-- Mobile application development
-- Personalized learning recommendations
-- Deep learning-based prediction models
-- Integration with handwriting analysis
-- Cloud-based deployment
-- Enhanced reporting and progress tracking
+### 2. Install Frontend and Application Dependencies
 
----
+```bash
+npm install
+```
 
-## Contributors
+### 3. Start the Application
 
--Team Members:
-- A.Anusha-24251A0501
-- VinayaSri-24251A0516
-- Mounya-24251A0542
-- S.Sai Thanusri-24251A0560
-  
+```bash
+npm run dev
+```
 
----
+Open the local URL displayed in the terminal to access the application.
 
-## License
+### 4. Machine Learning Module
 
-This project is developed for educational and research purposes.
+The `backend-ai` module contains the Python-based audio-processing and machine learning components. Install its Python dependencies using the module's requirements file, if provided, and configure the model and scaler files before running the AI service.
 
----
+## Disclaimer
 
-## Acknowledgements
+VoxLexi is an educational screening-support tool and is not intended to provide a clinical diagnosis of dyslexia. Its results should be interpreted as preliminary screening indicators and not as a substitute for professional assessment.
 
-We thank all participants, educators, and contributors who supported the data collection, development, testing, and evaluation of this project.
+## About
+
+VoxLexi combines speech processing and machine learning to support early dyslexia screening through children's reading and voice patterns.
